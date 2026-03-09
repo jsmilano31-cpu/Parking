@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>iPark Admin Dashboard</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <!-- Custom Styles -->
+    <link href="../style/admindashboard.css" rel="stylesheet" />
+
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "secondary": "#10b981",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+
+    <div class="flex min-h-screen">
+
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col fixed h-full">
+
+            <!-- Logo -->
+            <div class="p-6 flex items-center gap-3">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">local_parking</span>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight">iPark Admin</h1>
+                    <p class="text-xs text-slate-500">Control Center</p>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="flex-1 px-4 space-y-1 mt-4">
+                <a class="flex items-center gap-3 px-3 py-2.5 bg-primary/10 text-primary rounded-lg font-medium transition-colors" href="#">
+                    <span class="material-symbols-outlined text-xl">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-medium transition-colors" href="#">
+                    <span class="material-symbols-outlined text-xl">group</span>
+                    <span>User Management</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-medium transition-colors" href="#">
+                    <span class="material-symbols-outlined text-xl">badge</span>
+                    <span>Staff Management</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-medium transition-colors" href="#">
+                    <span class="material-symbols-outlined text-xl">description</span>
+                    <span>Reports</span>
+                </a>
+                <div class="pt-4 pb-2 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">System</div>
+                <a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-medium transition-colors" href="#">
+                    <span class="material-symbols-outlined text-xl">settings</span>
+                    <span>System Settings</span>
+                </a>
+            </nav>
+
+            <!-- User Profile -->
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-3 p-2">
+                    <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                        <img
+                            alt="User"
+                            class="w-full h-full object-cover"
+                            data-alt="Admin user profile picture"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAknjRkyaE_4JaTtWBYJmoh1vw_2AGcMw6U6DwGtiIu7-wa2HYIJPbrCOQCmCqZvqTPoOeO9jE4dvMU9qXWlEQLUHcLW7rYhHEfg3buEPXOrBmgmpBsRiwcmiuJQ-nobRD4eWkUCtePEF7khr3xgLzeY6OU1xWOAc0NCXV9VgGDiv_U8aT-widgemmbxNGIHktkx48bnnL5zDsqyHPj9ewMzBZWUh8_6Q-dAMFOLNoqM30Z0bD5Xvdg6tFChCmHZTiW8DbYXt9zsok" />
+                    </div>
+                    <div class="flex-1 overflow-hidden">
+                        <p class="text-sm font-semibold truncate">Alex Rivera</p>
+                        <p class="text-xs text-slate-500 truncate">Super Admin</p>
+                    </div>
+                    <button class="text-slate-400 hover:text-slate-600">
+                        <span class="material-symbols-outlined text-lg">logout</span>
+                    </button>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 ml-64 p-8">
+
+            <!-- Header -->
+            <header class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Dashboard Overview</h2>
+                    <p class="text-slate-500">Welcome back, Alex. Here's what's happening today.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+                        <input
+                            class="pl-10 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none text-sm w-64 transition-all"
+                            placeholder="Search data..."
+                            type="text" />
+                    </div>
+                    <button class="p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-600 dark:text-slate-400 relative">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+
+                <!-- Revenue Card -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined">payments</span>
+                        </div>
+                        <span class="text-xs font-bold text-secondary flex items-center">
+                            <span class="material-symbols-outlined text-sm">trending_up</span>
+                            12.5%
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-500 font-medium">Total Revenue</p>
+                    <h3 class="text-2xl font-bold mt-1">$42,500.80</h3>
+                </div>
+
+                <!-- Occupancy Card -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined">directions_car</span>
+                        </div>
+                        <span class="text-xs font-bold text-secondary flex items-center">
+                            <span class="material-symbols-outlined text-sm">trending_up</span>
+                            5.2%
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-500 font-medium">Overall Occupancy</p>
+                    <h3 class="text-2xl font-bold mt-1">78.4%</h3>
+                </div>
+
+                <!-- Active Users Card -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined">person</span>
+                        </div>
+                        <span class="text-xs font-bold text-secondary flex items-center">
+                            <span class="material-symbols-outlined text-sm">trending_up</span>
+                            8.1%
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-500 font-medium">Active Users</p>
+                    <h3 class="text-2xl font-bold mt-1">12,450</h3>
+                </div>
+
+                <!-- Pending Approvals Card -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined">pending_actions</span>
+                        </div>
+                        <span class="text-xs font-bold text-red-500 flex items-center">
+                            <span class="material-symbols-outlined text-sm">trending_down</span>
+                            2.4%
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-500 font-medium">Pending Approvals</p>
+                    <h3 class="text-2xl font-bold mt-1">14</h3>
+                </div>
+
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                <!-- City Hotspots Map -->
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm h-full flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-bold">City Hotspots</h4>
+                            <button class="text-xs text-primary font-semibold hover:underline">View All Lots</button>
+                        </div>
+                        <div class="relative flex-1 rounded-lg overflow-hidden min-h-[300px] bg-slate-100 dark:bg-slate-800" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCRi2fN3he7FFeltryYASS2iv94CBkDyZ8763rB0g6UTEKsh9vRi_8dzxy1gQOs5LW7eljuNNgzA5syTX03sjZ2CHWqVFo_IqdDWLoqIAb2qxRYygusw9qinqyfu-8CNHAquQ4OuqZkIQrTNx-m_Ge4MNHC6i65z3QL67uFXywcQvbx2LxIisLHirrefA4UCWFJ3YaH7OoWf5x0kt_3x2Ei-KocXsM-ml73XBXK3x5glO0NU8INRdbxO84q8zx9ZHnIGxjhGSEfePE'); background-size: cover; background-position: center; opacity: 0.8;">
+                        </div>
+
+                        <!-- Hotspot Indicators -->
+                        <div class="absolute top-1/4 left-1/3 w-8 h-8 bg-red-500/30 border-2 border-red-500 rounded-full animate-pulse flex items-center justify-center">
+                            <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                        </div>
+                        <div class="absolute bottom-1/3 right-1/4 w-10 h-10 bg-primary/30 border-2 border-primary rounded-full flex items-center justify-center">
+                            <div class="w-3 h-3 bg-primary rounded-full"></div>
+                        </div>
+                        <div class="absolute top-2/3 left-1/4 w-6 h-6 bg-secondary/30 border-2 border-secondary rounded-full flex items-center justify-center">
+                            <div class="w-1.5 h-1.5 bg-secondary rounded-full"></div>
+                        </div>
+
+                        <!-- Map Legend -->
+                        <div class="absolute bottom-3 left-3 right-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                            <div class="flex items-center justify-between text-xs font-medium">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                                    95%+ Full
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-primary"></span>
+                                    70% Full
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                    Available
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Reservations Table -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden h-full">
+
+                        <!-- Table Header -->
+                        <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <h4 class="font-bold">Recent Reservations</h4>
+                            <button class="px-3 py-1.5 text-xs font-medium bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 transition-colors">
+                                Export CSV
+                            </button>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+
+                                <thead class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 text-xs font-semibold uppercase tracking-wider">
+                                    <tr>
+                                        <th class="px-6 py-4">User</th>
+                                        <th class="px-6 py-4">Lot Location</th>
+                                        <th class="px-6 py-4">Check-in</th>
+                                        <th class="px-6 py-4">Amount</th>
+                                        <th class="px-6 py-4">Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+
+                                    <!-- Row 1: James Miller -->
+                                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">JM</div>
+                                                <span class="text-sm font-medium">James Miller</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Downtown Plaza B2</td>
+                                        <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">10:30 AM</td>
+                                        <td class="px-6 py-4 text-sm font-semibold">$15.00</td>
+                                        <td class="px-6 py-4">
+                                            <span class="px-2.5 py-1 rounded-full bg-secondary/10 text-secondary text-[10px] font-bold uppercase">Active</span>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Row 2: Sarah Chen -->
+                                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">SC</div>
+                                                <span class="text-sm font-medium">Sarah Chen</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Grand Central A1</td>
+                                        <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">09:15 AM</td>
+                                        <td class="px-6 py-4 text-sm font-semibold">$24.50</td>
+                                        <td class="px-6 py-4">
+                                            <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px] font-bold uppercase">Completed</span>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Row 3: Bradley T. -->
+                                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">BT</div>
+                                                <span class="text-sm font-medium">Bradley T.</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Marina District P3</td>
+                                        <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">08:45 AM</td>
+                                        <td class="px-6 py-4 text-sm font-semibold">$12.00</td>
+                                        <td class="px-6 py-4">
+                                            <span class="px-2.5 py-1 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-[10px] font-bold uppercase">Pending</span>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Row 4: Anna Lopez -->
+                                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">AL</div>
+                                                <span class="text-sm font-medium">Anna Lopez</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Skyline Tower G</td>
+                                        <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">08:12 AM</td>
+                                        <td class="px-6 py-4 text-sm font-semibold">$45.00</td>
+                                        <td class="px-6 py-4">
+                                            <span class="px-2.5 py-1 rounded-full bg-secondary/10 text-secondary text-[10px] font-bold uppercase">Active</span>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- System Alert -->
+            <div class="mt-8">
+                <div class="bg-primary p-6 rounded-xl text-white flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                            <span class="material-symbols-outlined text-3xl">electric_car</span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold leading-tight">System Update: EV Charging Integration</h4>
+                            <p class="text-primary-100 opacity-90 text-sm">New charging stations in Downtown Plaza are now online and syncable via API.</p>
+                        </div>
+                    </div>
+                    <button class="px-6 py-2.5 bg-white text-primary font-bold rounded-lg text-sm hover:bg-slate-100 transition-colors whitespace-nowrap">
+                        Review Logistics
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>iPark Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Custom Styles -->
+<link href="../style/admindashboard.css" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "secondary": "#10b981",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col fixed h-full">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">local_parking</span>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight">iPark Admin</h1>
+<p class="text-xs text-slate-500">Control Center</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1 mt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-primary/10 text-primary rounded-lg font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">group</span>
+<span>User Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">badge</span>
+<span>Staff Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">description</span>
+<span>Reports</span>
+</a>
+<div class="pt-4 pb-2 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">System</div>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 p-2">
+<div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" data-alt="Admin user profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAknjRkyaE_4JaTtWBYJmoh1vw_2AGcMw6U6DwGtiIu7-wa2HYIJPbrCOQCmCqZvqTPoOeO9jE4dvMU9qXWlEQLUHcLW7rYhHEfg3buEPXOrBmgmpBsRiwcmiuJQ-nobRD4eWkUCtePEF7khr3xgLzeY6OU1xWOAc0NCXV9VgGDiv_U8aT-widgemmbxNGIHktkx48bnnL5zDsqyHPj9ewMzBZWUh8_6Q-dAMFOLNoqM30Z0bD5Xvdg6tFChCmHZTiW8DbYXt9zsok"/>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-semibold truncate">Alex Rivera</p>
+<p class="text-xs text-slate-500 truncate">Super Admin</p>
+</div>
+<button class="text-slate-400 hover:text-slate-600"><span class="material-symbols-outlined text-lg">logout</span></button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-64 p-8">
+<!-- Header -->
+<header class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Dashboard Overview</h2>
+<p class="text-slate-500">Welcome back, Alex. Here's what's happening today.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="pl-10 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none text-sm w-64 transition-all" placeholder="Search data..." type="text"/>
+</div>
+<button class="p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-600 dark:text-slate-400 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+</div>
+</header>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-xs font-bold text-secondary text-secondary-accent flex items-center">
+<span class="material-symbols-outlined text-sm">trending_up</span> 12.5%
+                    </span>
+</div>
+<p class="text-sm text-slate-500 font-medium">Total Revenue</p>
+<h3 class="text-2xl font-bold mt-1">$42,500.80</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<span class="text-xs font-bold text-secondary text-secondary-accent flex items-center">
+<span class="material-symbols-outlined text-sm">trending_up</span> 5.2%
+                    </span>
+</div>
+<p class="text-sm text-slate-500 font-medium">Overall Occupancy</p>
+<h3 class="text-2xl font-bold mt-1">78.4%</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">person</span>
+</div>
+<span class="text-xs font-bold text-secondary text-secondary-accent flex items-center">
+<span class="material-symbols-outlined text-sm">trending_up</span> 8.1%
+                    </span>
+</div>
+<p class="text-sm text-slate-500 font-medium">Active Users</p>
+<h3 class="text-2xl font-bold mt-1">12,450</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<span class="text-xs font-bold text-red-500 flex items-center">
+<span class="material-symbols-outlined text-sm">trending_down</span> 2.4%
+                    </span>
+</div>
+<p class="text-sm text-slate-500 font-medium">Pending Approvals</p>
+<h3 class="text-2xl font-bold mt-1">14</h3>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Map View Section -->
+<div class="lg:col-span-1 space-y-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm h-full flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-bold">City Hotspots</h4>
+<button class="text-xs text-primary font-semibold hover:underline">View All Lots</button>
+</div>
+<div class="relative flex-1 rounded-lg overflow-hidden min-h-[300px] bg-slate-100 dark:bg-slate-800">
+<div class="absolute inset-0 opacity-80" data-alt="Abstract blue and grey city map" data-location="San Francisco" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCRi2fN3he7FFeltryYASS2iv94CBkDyZ8763rB0g6UTEKsh9vRi_8dzxy1gQOs5LW7eljuNNgzA5syTX03sjZ2CHWqVFo_IqdDWLoqIAb2qxRYygusw9qinqyfu-8CNHAquQ4OuqZkIQrTNx-m_Ge4MNHC6i65z3QL67uFXywcQvbx2LxIisLHirrefA4UCWFJ3YaH7OoWf5x0kt_3x2Ei-KocXsM-ml73XBXK3x5glO0NU8INRdbxO84q8zx9ZHnIGxjhGSEfePE'); background-size: cover;"></div>
+<!-- Hotspot Indicators -->
+<div class="absolute top-1/4 left-1/3 w-8 h-8 bg-red-500/30 border-2 border-red-500 rounded-full animate-pulse flex items-center justify-center">
+<div class="w-2 h-2 bg-red-500 rounded-full"></div>
+</div>
+<div class="absolute bottom-1/3 right-1/4 w-10 h-10 bg-primary/30 border-2 border-primary rounded-full flex items-center justify-center">
+<div class="w-3 h-3 bg-primary rounded-full"></div>
+</div>
+<div class="absolute top-2/3 left-1/4 w-6 h-6 bg-secondary/30 border-2 border-secondary rounded-full flex items-center justify-center">
+<div class="w-1.5 h-1.5 bg-secondary rounded-full"></div>
+</div>
+<!-- Map Legend -->
+<div class="absolute bottom-3 left-3 right-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between text-xs font-medium">
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-500"></span> 95%+ Full</div>
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary"></span> 70% Full</div>
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary"></span> Available</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Reservations Table -->
+<div class="lg:col-span-2">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden h-full">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<h4 class="font-bold">Recent Reservations</h4>
+<button class="px-3 py-1.5 text-xs font-medium bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 transition-colors">Export CSV</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 text-xs font-semibold uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4">User</th>
+<th class="px-6 py-4">Lot Location</th>
+<th class="px-6 py-4">Check-in</th>
+<th class="px-6 py-4">Amount</th>
+<th class="px-6 py-4">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">JM</div>
+<span class="text-sm font-medium">James Miller</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Downtown Plaza B2</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">10:30 AM</td>
+<td class="px-6 py-4 text-sm font-semibold">$15.00</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full bg-secondary/10 text-secondary text-[10px] font-bold uppercase">Active</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">SC</div>
+<span class="text-sm font-medium">Sarah Chen</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Grand Central A1</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">09:15 AM</td>
+<td class="px-6 py-4 text-sm font-semibold">$24.50</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px] font-bold uppercase">Completed</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">BT</div>
+<span class="text-sm font-medium">Bradley T.</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Marina District P3</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">08:45 AM</td>
+<td class="px-6 py-4 text-sm font-semibold">$12.00</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-[10px] font-bold uppercase">Pending</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">AL</div>
+<span class="text-sm font-medium">Anna Lopez</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Skyline Tower G</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">08:12 AM</td>
+<td class="px-6 py-4 text-sm font-semibold">$45.00</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full bg-secondary/10 text-secondary text-[10px] font-bold uppercase">Active</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- System Alerts / Bottom Section -->
+<div class="mt-8">
+<div class="bg-primary p-6 rounded-xl text-white flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">electric_car</span>
+</div>
+<div>
+<h4 class="text-lg font-bold leading-tight">System Update: EV Charging Integration</h4>
+<p class="text-primary-100 opacity-90 text-sm">New charging stations in Downtown Plaza are now online and syncable via API.</p>
+</div>
+</div>
+<button class="px-6 py-2.5 bg-white text-primary font-bold rounded-lg text-sm hover:bg-slate-100 transition-colors whitespace-nowrap">
+                    Review Logistics
+                </button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

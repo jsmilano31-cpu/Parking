@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Unified Reservation | iPark</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <!-- Custom Styles -->
+    <link href="style/reservation.css" rel="stylesheet" />
+
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+
+    <div class="layout-container flex flex-col min-h-screen">
+
+        <!-- Header -->
+        <header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 md:px-10 lg:px-40 py-3">
+
+            <div class="flex items-center justify-between max-w-[1200px] mx-auto w-full">
+
+                <!-- Logo -->
+                <div class="flex items-center gap-2 text-primary">
+                    <span class="material-symbols-outlined text-3xl font-bold">local_parking</span>
+                    <h2 class="text-slate-900 dark:text-white text-xl font-bold tracking-tight">iPark</h2>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">
+                        Find Parking
+                    </a>
+                    <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">
+                        My Bookings
+                    </a>
+                    <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">
+                        Support
+                    </a>
+                </nav>
+
+                <!-- User Menu -->
+                <div class="flex items-center gap-4">
+                    <button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+                        <span class="material-symbols-outlined text-slate-600 dark:text-slate-300">notifications</span>
+                    </button>
+                    <div class="h-8 w-[1px] bg-slate-200 dark:border-slate-700"></div>
+                    <button class="flex items-center gap-2 p-1 pr-3 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors border border-slate-200 dark:border-slate-700">
+                        <div class="size-8 rounded-full bg-primary flex items-center justify-center text-white overflow-hidden">
+                            <img class="w-full h-full object-cover"
+                                data-alt="User profile avatar portrait"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg2gb-3eonrRNKhSW82-ArvF6b_1nmCD6rfEUcLU75_tNW_S8vhqGB6KzgrQrgccHIoIqix0DFAuOWXxhpq2SfY5mM5LT8xuQidPJyeWVRuJzVZl5kmHVAWgw7ULZfMsuQQXESpOtUqHoZc-aXWeCQ_5k741gkvuWILeOee6U52mVhyZNojKI0Pn_p_3wEHkFKpqh_lqbbzKyLo6sEPhaQcatMWLEPZrXaYPpxuWBd50gdt8GV0h7xBCklCMNufgAYUb_Pg_GNL10" />
+                        </div>
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 hidden sm:inline">Alex Rivers</span>
+                    </button>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 max-w-[1200px] mx-auto w-full px-4 md:px-10 lg:px-40 py-10">
+
+            <!-- Breadcrumb & Title -->
+            <div class="mb-8">
+                <nav aria-label="Breadcrumb" class="flex text-sm text-slate-500 mb-4">
+                    <ol class="flex items-center space-x-2">
+                        <li><a class="hover:text-primary" href="#">Home</a></li>
+                        <li><span class="material-symbols-outlined text-xs">chevron_right</span></li>
+                        <li><a class="hover:text-primary" href="#">Search</a></li>
+                        <li><span class="material-symbols-outlined text-xs">chevron_right</span></li>
+                        <li class="text-slate-900 dark:text-white font-medium">Reservation</li>
+                    </ol>
+                </nav>
+                <h1 class="text-4xl font-black text-slate-900 dark:text-white tracking-tight">Complete Your Reservation</h1>
+                <p class="text-slate-500 dark:text-slate-400 mt-2">Finish your booking for Downtown Central Parking - Zone A</p>
+            </div>
+
+            <!-- Reservation Form Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                <!-- Selection Column -->
+                <div class="lg:col-span-2 space-y-8">
+
+                    <!-- Step 1: Vehicle Type -->
+                    <section class="bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 p-6 rounded-xl">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="bg-primary text-white size-8 rounded-full flex items-center justify-center font-bold text-sm">1</span>
+                            <h2 class="text-xl font-bold">Select Vehicle Type</h2>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Car Option -->
+                            <div class="relative group cursor-pointer border-2 border-primary bg-primary/5 p-4 rounded-xl transition-all hover:shadow-md">
+                                <div class="absolute top-3 right-3 text-primary">
+                                    <span class="material-symbols-outlined font-bold">check_circle</span>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="size-16 bg-primary rounded-lg flex items-center justify-center text-white">
+                                        <span class="material-symbols-outlined text-4xl">directions_car</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-lg">Car</h3>
+                                        <p class="text-slate-500 dark:text-slate-400 text-sm">$5.00 / hour</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Motorcycle Option -->
+                            <div class="relative group cursor-pointer border-2 border-slate-200 dark:border-slate-800 p-4 rounded-xl transition-all hover:border-primary/50 hover:bg-slate-50 dark:hover:bg-slate-900">
+                                <div class="flex items-center gap-4">
+                                    <div class="size-16 bg-slate-200 dark:bg-slate-800 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-400">
+                                        <span class="material-symbols-outlined text-4xl">two_wheeler</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-lg">Motorcycle</h3>
+                                        <p class="text-slate-500 dark:text-slate-400 text-sm">$3.00 / hour</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Step 2: Duration -->
+                    <section class="bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 p-6 rounded-xl">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="bg-primary text-white size-8 rounded-full flex items-center justify-center font-bold text-sm">2</span>
+                            <h2 class="text-xl font-bold">Select Duration</h2>
+                        </div>
+                        <div class="space-y-8">
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Duration (Hours)</label>
+                                    <div class="text-3xl font-black text-primary">
+                                        4
+                                        <span class="text-lg font-medium text-slate-400 uppercase tracking-widest ml-1">Hours</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <label class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Estimated End Time</label>
+                                    <div class="text-lg font-bold">06:45 PM</div>
+                                </div>
+                            </div>
+                            <input class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-primary" max="24" min="1" type="range" value="4" />
+                            <div class="flex justify-between text-xs font-bold text-slate-400 px-1 uppercase tracking-tighter">
+                                <span>1 Hour</span>
+                                <span>6 Hours</span>
+                                <span>12 Hours</span>
+                                <span>18 Hours</span>
+                                <span>24 Hours</span>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- Sidebar Column -->
+                <div class="space-y-6">
+
+                    <!-- Location Card -->
+                    <div class="bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                        <div class="h-32 bg-slate-200 relative overflow-hidden">
+                            <img class="w-full h-full object-cover grayscale"
+                                data-alt="City map of downtown area parking zone"
+                                data-location="Downtown Central Parking"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR34_Chmso3j6VooQfi__p6X7QcvjyDNFjaxR-cDwhwWPBgvxS1CZkYXG5SZX85bGN7xnHYyYHwijMHLgXyZHdaLuO3HBgodemKbdTwHdOzSgNzyeDaR_YT4W5sXqvqWFKjZHjBzAs8YGsT6TczOCTEYWulpWFgmBvuZS77FznSvYvAMWXDqB_LlPXsKfFJcfTpMaZekbKA-_tEARmyBCdAUrVz9ZoDcADoWdkDRAJwb5Lp3po5ab-aqG1wQ-GB82AsZYjzMtYT4M" />
+                            <div class="absolute inset-0 bg-primary/10 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary text-4xl">location_on</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-slate-900 dark:text-white">Downtown Central Parking</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-1">
+                                <span class="material-symbols-outlined text-xs">map</span>
+                                Zone A - Level 2, Spot 42
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Summary -->
+                    <div class="bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 p-6 rounded-xl shadow-sm">
+                        <h2 class="text-lg font-bold mb-4">Pricing Summary</h2>
+                        <div class="space-y-3">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500 dark:text-slate-400">Hourly Rate (Car)</span>
+                                <span class="font-medium">$5.00</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500 dark:text-slate-400">Duration</span>
+                                <span class="font-medium">4 Hours</span>
+                            </div>
+                            <div class="flex justify-between text-sm border-b border-slate-100 dark:border-slate-800 pb-3">
+                                <span class="text-slate-500 dark:text-slate-400">Subtotal</span>
+                                <span class="font-medium">$20.00</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500 dark:text-slate-400">Service Fee</span>
+                                <span class="font-medium">$0.99</span>
+                            </div>
+                            <div class="flex justify-between items-center pt-3 mt-3 border-t-2 border-slate-100 dark:border-slate-800">
+                                <span class="text-base font-bold text-slate-900 dark:text-white uppercase tracking-tight">Total Amount</span>
+                                <span class="text-2xl font-black text-primary">$20.99</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 space-y-3">
+                            <button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-lg flex items-center justify-center gap-2 transition-all shadow-lg shadow-primary/20">
+                                <span>Confirm &amp; Pay (COD)</span>
+                                <span class="material-symbols-outlined">payments</span>
+                            </button>
+                            <p class="text-[10px] text-center text-slate-400 px-4 uppercase tracking-wider font-bold">
+                                Pay cash on arrival or use digital wallet at exit.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Promo Card -->
+                    <div class="bg-primary/10 border border-primary/20 p-4 rounded-xl flex items-center gap-3">
+                        <div class="bg-primary size-10 rounded-full flex items-center justify-center text-white shrink-0">
+                            <span class="material-symbols-outlined text-sm">percent</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-primary uppercase">Promo Available</p>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">Save 10% with code IPARKNEW</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 px-4 md:px-10 lg:px-40 py-10">
+            <div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 text-primary mb-4">
+                        <span class="material-symbols-outlined text-2xl font-bold">local_parking</span>
+                        <h2 class="text-slate-900 dark:text-white text-lg font-bold tracking-tight">iPark</h2>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Simplifying urban parking through smart digital reservations. Fast, secure, and always available.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold mb-4 text-slate-900 dark:text-white uppercase tracking-wider">Company</h4>
+                    <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-2">
+                        <li><a class="hover:text-primary" href="#">About Us</a></li>
+                        <li><a class="hover:text-primary" href="#">Careers</a></li>
+                        <li><a class="hover:text-primary" href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold mb-4 text-slate-900 dark:text-white uppercase tracking-wider">Legal</h4>
+                    <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-2">
+                        <li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
+                        <li><a class="hover:text-primary" href="#">Terms of Service</a></li>
+                        <li><a class="hover:text-primary" href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold mb-4 text-slate-900 dark:text-white uppercase tracking-wider">Contact</h4>
+                    <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-2">
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">mail</span>
+                            support@ipark.com
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">phone</span>
+                            1-800-IPARK
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="max-w-[1200px] mx-auto mt-10 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-[10px] text-slate-400 font-medium uppercase tracking-widest">© 2024 iPark Inc. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+                    <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+                    <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">hub</span></a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Unified Reservation | iPark</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Custom Styles -->
+<link href="style/reservation.css" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="layout-container flex flex-col min-h-screen">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 md:px-10 lg:px-40 py-3">
+<div class="flex items-center justify-between max-w-[1200px] mx-auto w-full">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-3xl font-bold">local_parking</span>
+<h2 class="text-slate-900 dark:text-white text-xl font-bold tracking-tight">iPark</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Find Parking</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">My Bookings</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Support</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">notifications</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:border-slate-700"></div>
+<button class="flex items-center gap-2 p-1 pr-3 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors border border-slate-200 dark:border-slate-700">
+<div class="size-8 rounded-full bg-primary flex items-center justify-center text-white overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg2gb-3eonrRNKhSW82-ArvF6b_1nmCD6rfEUcLU75_tNW_S8vhqGB6KzgrQrgccHIoIqix0DFAuOWXxhpq2SfY5mM5LT8xuQidPJyeWVRuJzVZl5kmHVAWgw7ULZfMsuQQXESpOtUqHoZc-aXWeCQ_5k741gkvuWILeOee6U52mVhyZNojKI0Pn_p_3wEHkFKpqh_lqbbzKyLo6sEPhaQcatMWLEPZrXaYPpxuWBd50gdt8GV0h7xBCklCMNufgAYUb_Pg_GNL10"/>
+</div>
+<span class="text-xs font-bold text-slate-700 dark:text-slate-200 hidden sm:inline">Alex Rivers</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 max-w-[1200px] mx-auto w-full px-4 md:px-10 lg:px-40 py-10">
+<div class="mb-8">
+<nav aria-label="Breadcrumb" class="flex text-sm text-slate-500 mb-4">
+<ol class="flex items-center space-x-2">
+<li><a class="hover:text-primary" href="#">Home</a></li>
+<li><span class="material-symbols-outlined text-xs">chevron_right</span></li>
+<li><a class="hover:text-primary" href="#">Search</a></li>
+<li><span class="material-symbols-outlined text-xs">chevron_right</span></li>
+<li class="text-slate-900 dark:text-white font-medium">Reservation</li>
+</ol>
+</nav>
+<h1 class="text-4xl font-black text-slate-900 dark:text-white tracking-tight">Complete Your Reservation</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-2">Finish your booking for Downtown Central Parking - Zone A</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Selection Column -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Step 1: Vehicle Type -->
+<section class="bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 p-6 rounded-xl">
+<div class="flex items-center gap-3 mb-6">
+<span class="bg-primary text-white size-8 rounded-full flex items-center justify-center font-bold text-sm">1</span>
+<h2 class="text-xl font-bold">Select Vehicle Type</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Car Option -->
+<div class="relative group cursor-pointer border-2 border-primary bg-primary/5 p-4 rounded-xl transition-all hover:shadow-md">
+<div class="absolute top-3 right-3 text-primary">
+<span class="material-symbols-outlined font-bold">check_circle</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="size-16 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-4xl">directions_car</span>
+</div>
+<div>
+<h3 class="font-bold text-lg">Car</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm">$5.00 / hour</p>
+</div>
+</div>
+</div>
+<!-- Motorcycle Option -->
+<div class="relative group cursor-pointer border-2 border-slate-200 dark:border-slate-800 p-4 rounded-xl transition-all hover:border-primary/50 hover:bg-slate-50 dark:hover:bg-slate-900">
+<div class="flex items-center gap-4">
+<div class="size-16 bg-slate-200 dark:bg-slate-800 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-4xl">two_wheeler</span>
+</div>
+<div>
+<h3 class="font-bold text-lg">Motorcycle</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm">$3.00 / hour</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Step 2: Duration -->
+<section class="bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 p-6 rounded-xl">
+<div class="flex items-center gap-3 mb-6">
+<span class="bg-primary text-white size-8 rounded-full flex items-center justify-center font-bold text-sm">2</span>
+<h2 class="text-xl font-bold">Select Duration</h2>
+</div>
+<div class="space-y-8">
+<div class="flex justify-between items-end">
+<div>
+<label class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Duration (Hours)</label>
+<div class="text-3xl font-black text-primary">4 <span class="text-lg font-medium text-slate-400 uppercase tracking-widest ml-1">Hours</span></div>
+</div>
+<div class="text-right">
+<label class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Estimated End Time</label>
+<div class="text-lg font-bold">06:45 PM</div>
+</div>
+</div>
+<input class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-primary" max="24" min="1" type="range" value="4"/>
+<div class="flex justify-between text-xs font-bold text-slate-400 px-1 uppercase tracking-tighter">
+<span>1 Hour</span>
+<span>6 Hours</span>
+<span>12 Hours</span>
+<span>18 Hours</span>
+<span>24 Hours</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Sidebar Column -->
+<div class="space-y-6">
+<!-- Location Card -->
+<div class="bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+<div class="h-32 bg-slate-200 relative overflow-hidden">
+<img class="w-full h-full object-cover grayscale" data-alt="City map of downtown area parking zone" data-location="Downtown Central Parking" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR34_Chmso3j6VooQfi__p6X7QcvjyDNFjaxR-cDwhwWPBgvxS1CZkYXG5SZX85bGN7xnHYyYHwijMHLgXyZHdaLuO3HBgodemKbdTwHdOzSgNzyeDaR_YT4W5sXqvqWFKjZHjBzAs8YGsT6TczOCTEYWulpWFgmBvuZS77FznSvYvAMWXDqB_LlPXsKfFJcfTpMaZekbKA-_tEARmyBCdAUrVz9ZoDcADoWdkDRAJwb5Lp3po5ab-aqG1wQ-GB82AsZYjzMtYT4M"/>
+<div class="absolute inset-0 bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl">location_on</span>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-slate-900 dark:text-white">Downtown Central Parking</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs">map</span>
+                                Zone A - Level 2, Spot 42
+                            </p>
+</div>
+</div>
+<!-- Pricing Summary -->
+<div class="bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 p-6 rounded-xl shadow-sm">
+<h2 class="text-lg font-bold mb-4">Pricing Summary</h2>
+<div class="space-y-3">
+<div class="flex justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">Hourly Rate (Car)</span>
+<span class="font-medium">$5.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">Duration</span>
+<span class="font-medium">4 Hours</span>
+</div>
+<div class="flex justify-between text-sm border-b border-slate-100 dark:border-slate-800 pb-3">
+<span class="text-slate-500 dark:text-slate-400">Subtotal</span>
+<span class="font-medium">$20.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">Service Fee</span>
+<span class="font-medium">$0.99</span>
+</div>
+<div class="flex justify-between items-center pt-3 mt-3 border-t-2 border-slate-100 dark:border-slate-800">
+<span class="text-base font-bold text-slate-900 dark:text-white uppercase tracking-tight">Total Amount</span>
+<span class="text-2xl font-black text-primary">$20.99</span>
+</div>
+</div>
+<div class="mt-6 space-y-3">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-lg flex items-center justify-center gap-2 transition-all shadow-lg shadow-primary/20">
+<span>Confirm &amp; Pay (COD)</span>
+<span class="material-symbols-outlined">payments</span>
+</button>
+<p class="text-[10px] text-center text-slate-400 px-4 uppercase tracking-wider font-bold">
+                                Pay cash on arrival or use digital wallet at exit.
+                            </p>
+</div>
+</div>
+<!-- Promo Card -->
+<div class="bg-primary/10 border border-primary/20 p-4 rounded-xl flex items-center gap-3">
+<div class="bg-primary size-10 rounded-full flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-sm">percent</span>
+</div>
+<div>
+<p class="text-xs font-bold text-primary uppercase">Promo Available</p>
+<p class="text-xs text-slate-600 dark:text-slate-300">Save 10% with code IPARKNEW</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 px-4 md:px-10 lg:px-40 py-10">
+<div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-2 text-primary mb-4">
+<span class="material-symbols-outlined text-2xl font-bold">local_parking</span>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold tracking-tight">iPark</h2>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Simplifying urban parking through smart digital reservations. Fast, secure, and always available.
+                    </p>
+</div>
+<div>
+<h4 class="text-sm font-bold mb-4 text-slate-900 dark:text-white uppercase tracking-wider">Company</h4>
+<ul class="text-xs text-slate-500 dark:text-slate-400 space-y-2">
+<li><a class="hover:text-primary" href="#">About Us</a></li>
+<li><a class="hover:text-primary" href="#">Careers</a></li>
+<li><a class="hover:text-primary" href="#">Press</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-sm font-bold mb-4 text-slate-900 dark:text-white uppercase tracking-wider">Legal</h4>
+<ul class="text-xs text-slate-500 dark:text-slate-400 space-y-2">
+<li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary" href="#">Cookie Policy</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-sm font-bold mb-4 text-slate-900 dark:text-white uppercase tracking-wider">Contact</h4>
+<ul class="text-xs text-slate-500 dark:text-slate-400 space-y-2">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">mail</span> support@ipark.com</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">phone</span> 1-800-IPARK</li>
+</ul>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto mt-10 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-[10px] text-slate-400 font-medium uppercase tracking-widest">© 2024 iPark Inc. All rights reserved.</p>
+<div class="flex gap-4">
+<a class="text-slate-400 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">hub</span></a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

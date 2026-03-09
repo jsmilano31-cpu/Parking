@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta
+        content="width=device-width, initial-scale=1.0"
+        name="viewport"
+    />
+    <title>iPark Staff Dashboard</title>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet"
+    />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet"
+    />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Custom Styles -->
+    <link href="../style/Staffdashboard.css" rel="stylesheet"/>
+
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="
+    bg-background-light dark:bg-background-dark
+    font-display text-slate-900 dark:text-slate-100
+    min-h-screen
+">
+    <!-- Main Application Container -->
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <aside class="
+            w-64 border-r border-slate-200 dark:border-slate-800
+            bg-white dark:bg-slate-900
+            flex flex-col
+        ">
+            <!-- Sidebar Header -->
+            <div class="p-6 flex items-center gap-3">
+                <div class="bg-primary p-2 rounded-lg text-white">
+                    <span class="material-symbols-outlined block">local_parking</span>
+                </div>
+                <h1 class="text-xl font-bold tracking-tight text-primary">iPark Staff</h1>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-semibold" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+                Approvals
+                <span class="ml-auto bg-primary text-white text-[10px] px-2 py-0.5 rounded-full font-bold">12</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+                Reservations
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+                Payments
+            </a>
+<div class="pt-4 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400 px-3">Facility Management</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">map</span>
+                Lot Layout
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 p-2">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary overflow-hidden">
+<img alt="Staff Avatar" data-alt="Operator profile picture avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyl4q6PJ7lssLzn7Mxh8wJtaqDGqA95hM1usK-P9PAIyTAuxVO0sdtxLaGbxxPXgQ0qodMTJp2-qZYLViiK6eem8Cv0w7u0yh_-HiEKnti8tgzez6aECPbQY4L2Zir4DiOp6LvWCpHDlNHWy68RJHf2Um8-frQ52SAvI0HA22QFxoWzp_Vw-VGdEcfaUsW5arju8cBwfEqgIK5ZhYAnZ3lgE8KaQ6nsxW4-rhqMC4y1wr-OpK7Rj_8ltE1KYS8Eq1tfPm93YB5g6s"/>
+</div>
+<div>
+<p class="text-sm font-bold">John Doe</p>
+<p class="text-xs text-slate-500">Lot Manager A1</p>
+</div>
+</div>
+</div>
+</aside>
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto">
+            <!-- Top Navigation Bar -->
+            <header class="
+                h-16 border-b border-slate-200 dark:border-slate-800
+                bg-white dark:bg-slate-900
+                flex items-center justify-between px-8
+                sticky top-0 z-10
+            ">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative max-w-md w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary" placeholder="Search vehicle, user or reservation..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="size-10 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-800"></div>
+<div class="text-right">
+<p class="text-xs font-bold uppercase text-slate-400">Current Status</p>
+<p class="text-sm font-semibold text-green-600 flex items-center gap-1 justify-end">
+<span class="size-2 bg-green-500 rounded-full"></span> Active
+                    </p>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Operator Overview</h2>
+<p class="text-slate-500">Real-time parking lot A1 status and active tasks</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 dark:border-slate-800 rounded-lg text-sm font-bold shadow-sm hover:bg-slate-50">
+<span class="material-symbols-outlined text-lg">download</span> Export Report
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold shadow-md hover:bg-primary/90">
+<span class="material-symbols-outlined text-lg">add</span> Manual Entry
+                    </button>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-blue-50 dark:bg-blue-900/30 text-primary rounded-lg">garage</span>
+<span class="text-xs font-bold text-slate-400 uppercase">Capacity</span>
+</div>
+<p class="text-3xl font-black">500</p>
+<p class="text-sm text-slate-500 mt-1">Total Parking Slots</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-orange-50 dark:bg-orange-900/30 text-orange-600 rounded-lg">directions_car</span>
+<span class="text-xs font-bold text-slate-400 uppercase">Occupancy</span>
+</div>
+<p class="text-3xl font-black">342</p>
+<div class="mt-2 w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 68%;"></div>
+</div>
+<p class="text-xs text-slate-500 mt-2">68.4% slots occupied</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-green-50 dark:bg-green-900/30 text-green-600 rounded-lg">event_available</span>
+<span class="text-xs font-bold text-slate-400 uppercase">Available</span>
+</div>
+<p class="text-3xl font-black">158</p>
+<p class="text-sm text-green-600 font-medium mt-1">+12 in last hour</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-purple-50 dark:bg-purple-900/30 text-purple-600 rounded-lg">pending_actions</span>
+<span class="text-xs font-bold text-slate-400 uppercase">Pending</span>
+</div>
+<p class="text-3xl font-black">12</p>
+<p class="text-sm text-primary font-medium mt-1">Needs attention</p>
+</div>
+</div>
+<!-- Two Column Layout for Main Tables -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Pending Approvals Section -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+                            Pending Approvals
+                        </h3>
+<a class="text-sm font-semibold text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-3 text-xs font-bold uppercase text-slate-500">User / Vehicle</th>
+<th class="px-6 py-3 text-xs font-bold uppercase text-slate-500">Duration</th>
+<th class="px-6 py-3 text-right text-xs font-bold uppercase text-slate-500">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-bold text-sm">Marcus Thorne</span>
+<span class="text-xs text-slate-500 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded w-fit mt-1">ABC-1234</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm">24h</span>
+<span class="text-xs text-slate-500">VIP Zone</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1.5 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20" title="Decline">
+<span class="material-symbols-outlined">close</span>
+</button>
+<button class="p-1.5 rounded-lg text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20" title="Approve">
+<span class="material-symbols-outlined">check</span>
+</button>
+</div>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-bold text-sm">Elena Rodriguez</span>
+<span class="text-xs text-slate-500 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded w-fit mt-1">XYZ-9876</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm">3.5h</span>
+<span class="text-xs text-slate-500">Standard</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1.5 rounded-lg text-red-600 hover:bg-red-50" title="Decline">
+<span class="material-symbols-outlined">close</span>
+</button>
+<button class="p-1.5 rounded-lg text-green-600 hover:bg-green-50" title="Approve">
+<span class="material-symbols-outlined">check</span>
+</button>
+</div>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-bold text-sm">Sarah Jenkins</span>
+<span class="text-xs text-slate-500 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded w-fit mt-1">K-900-L</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm">Weekend Pass</span>
+<span class="text-xs text-slate-500">Standard</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1.5 rounded-lg text-red-600 hover:bg-red-50" title="Decline">
+<span class="material-symbols-outlined">close</span>
+</button>
+<button class="p-1.5 rounded-lg text-green-600 hover:bg-green-50" title="Approve">
+<span class="material-symbols-outlined">check</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-4 border-t border-slate-100 dark:border-slate-800 text-center">
+<button class="text-sm font-bold text-slate-500 hover:text-primary transition-colors">Load more pending requests</button>
+</div>
+</div>
+</section>
+<!-- Active Reservations / Payment Action Section -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">payments</span>
+                            COD Payment Queue
+                        </h3>
+<div class="flex items-center gap-2">
+<span class="size-2 bg-yellow-500 rounded-full"></span>
+<span class="text-xs font-bold text-slate-500">Unpaid: $124.00 Total</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-3 text-xs font-bold uppercase text-slate-500">Slot / ID</th>
+<th class="px-6 py-3 text-xs font-bold uppercase text-slate-500">Due</th>
+<th class="px-6 py-3 text-right text-xs font-bold uppercase text-slate-500">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-slate-100 dark:bg-slate-800 rounded flex items-center justify-center font-bold text-slate-600">A12</div>
+<div class="flex flex-col">
+<span class="font-bold text-sm">Res #9021</span>
+<span class="text-xs text-slate-500">Ford Raptor</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-bold text-sm text-slate-900 dark:text-white">
+                                        $45.00
+                                    </td>
+<td class="px-6 py-4 text-right">
+<button class="px-4 py-1.5 bg-primary/10 text-primary text-xs font-bold rounded-lg border border-primary/20 hover:bg-primary hover:text-white transition-all">
+                                            Mark as Paid
+                                        </button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-slate-100 dark:bg-slate-800 rounded flex items-center justify-center font-bold text-slate-600">B04</div>
+<div class="flex flex-col">
+<span class="font-bold text-sm">Res #8911</span>
+<span class="text-xs text-slate-500">Tesla Model 3</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-bold text-sm text-slate-900 dark:text-white">
+                                        $12.50
+                                    </td>
+<td class="px-6 py-4 text-right">
+<button class="px-4 py-1.5 bg-primary/10 text-primary text-xs font-bold rounded-lg border border-primary/20 hover:bg-primary hover:text-white transition-all">
+                                            Mark as Paid
+                                        </button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-slate-100 dark:bg-slate-800 rounded flex items-center justify-center font-bold text-slate-600">A45</div>
+<div class="flex flex-col">
+<span class="font-bold text-sm">Res #9042</span>
+<span class="text-xs text-slate-500">Honda CR-V</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-bold text-sm text-slate-900 dark:text-white">
+                                        $66.50
+                                    </td>
+<td class="px-6 py-4 text-right">
+<button class="px-4 py-1.5 bg-primary/10 text-primary text-xs font-bold rounded-lg border border-primary/20 hover:bg-primary hover:text-white transition-all">
+                                            Mark as Paid
+                                        </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Activity / Map Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-4">
+<h3 class="text-lg font-bold">Facility Live Map</h3>
+<div class="relative bg-slate-200 dark:bg-slate-800 rounded-xl aspect-[16/9] overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center opacity-70" data-alt="Parking lot layout map aerial view" data-location="Los Angeles" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBS7dushUqzvcc3P_h6RTkK9VbvuLO-meWYWOHDW6Jk-DDBiuoblRnEWO00QFUwKLkCsZRwMpLssMrHMl-CxW_RIfgOJpUEja9sE-PhdXLFeZYGPyVtPombU-6RtvaG_VGxnZ9uFJbNo81F1NnjCHJ-t5Umi5rVP89lTplERycpCzaoE7t6vqVnWTyK6vqZVSGYWATJnEUwNvnnoQmgI3fM4ynxvCpGzvbEckPQQZbMqdz3W0uq_UGRw3DfOtw82EOILr7TFEKSqCI')"></div>
+<!-- UI Overlays for Map -->
+<div class="absolute top-4 left-4 bg-white/90 dark:bg-slate-900/90 p-3 rounded-lg shadow-lg border border-slate-200 dark:border-slate-800 backdrop-blur-md">
+<p class="text-xs font-bold uppercase text-slate-400 mb-1">Lot A1 - Level 1</p>
+<p class="text-sm font-bold flex items-center gap-2">
+<span class="size-2 bg-primary rounded-full animate-pulse"></span>
+                                24 Entry/Exits Detected (Hour)
+                            </p>
+</div>
+<div class="absolute bottom-4 right-4 flex flex-col gap-2">
+<div class="bg-white/90 dark:bg-slate-900/90 p-2 rounded-lg flex items-center gap-2 shadow-lg backdrop-blur-md border border-slate-200 dark:border-slate-800">
+<span class="size-3 bg-primary rounded-sm"></span>
+<span class="text-xs font-bold">Occupied</span>
+<span class="size-3 bg-slate-300 rounded-sm ml-2"></span>
+<span class="text-xs font-bold">Empty</span>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<h3 class="text-lg font-bold">Recent Events</h3>
+<div class="space-y-3">
+<div class="flex gap-4 items-start bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="size-8 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">login</span>
+</div>
+<div>
+<p class="text-sm font-bold">Entry Detected: ABC-1234</p>
+<p class="text-xs text-slate-500">Gate 2 - 2 mins ago</p>
+</div>
+</div>
+<div class="flex gap-4 items-start bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="size-8 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">logout</span>
+</div>
+<div>
+<p class="text-sm font-bold">Exit Detected: K-900-L</p>
+<p class="text-xs text-slate-500">Gate 1 - 14 mins ago</p>
+</div>
+</div>
+<div class="flex gap-4 items-start bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="size-8 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">warning</span>
+</div>
+<div>
+<p class="text-sm font-bold">Overstay Warning</p>
+<p class="text-xs text-slate-500">Slot B42 - 32 mins ago</p>
+</div>
+</div>
+<div class="flex gap-4 items-start bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="size-8 bg-blue-100 dark:bg-blue-900/30 text-primary rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">history</span>
+</div>
+<div>
+<p class="text-sm font-bold">Manual Status Update</p>
+<p class="text-xs text-slate-500">Operator #02 - 1 hour ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+        </main>
+    </div>
+</body>
+</html>
